@@ -7,7 +7,7 @@ it('responds with refresh token for the current user', async () => {
   await global.signin();
 
   const response = await request(app)
-    .post('/api/users/signin')
+    .post('/api/v1/users/signin')
     .send({
       email: 'test@test.com',
       password: 'password'
@@ -19,7 +19,7 @@ it('responds with refresh token for the current user', async () => {
   console.log(cookie);
 
   const refreshresponse = await request(app)
-    .post('/api/users/refreshtoken')
+    .post('/api/v1/users/refreshtoken')
     .set('Cookie', cookie)
     .send()
     .expect(200);
@@ -30,7 +30,7 @@ it('responds with refresh token for the current user', async () => {
   console.log('refreshgg', refreshcookie);
 
   const currentresponse = await request(app)
-    .get('/api/users/currentuser')
+    .get('/api/v1/users/currentuser')
     .set('Cookie', refreshcookie)
     .send()
     .expect(200);
@@ -43,7 +43,7 @@ it('responds with refresh token for the current user', async () => {
 it('responds with null if not authenticated', async () => {
 
   const response = await request(app)
-    .get('/api/users/currentuser')
+    .get('/api/v1/users/currentuser')
     .send()
     .expect(200);
 

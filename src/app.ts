@@ -52,16 +52,17 @@ app.use((
   next();
 });
 
+console.log('NODE ENV:', process.env.NODE_ENV);
 app.use(
   cookieSession({
     name: "auth:sess",
     keys: ['jwt', 'refresh'], // Replace with secure keys
     maxAge: 24 * 60 * 60 * 1000 * 7, // 7 days
     signed: false,
-    secure: false,//(process.env.NODE_ENV === 'production'),
-    httpOnly: true
+    secure: (process.env.NODE_ENV === 'production'),
+    httpOnly: true,
    // domain: "localhost"
-    //sameSite: "none" // use with https only
+    sameSite: (process.env.NODE_ENV === 'production') ? "none" : "lax" // use with https only
   })
 );
 

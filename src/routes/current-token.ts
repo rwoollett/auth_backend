@@ -6,7 +6,7 @@ interface UserPayload {
 }
 
 router.get(
-  '/api/users/currenttoken',
+  '/api/v1/users/currenttoken',
   (req, res) => {
     if (req.session?.jwt) {
       res.send({ currentToken: req.session?.jwt } as UserPayload);

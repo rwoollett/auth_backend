@@ -3,14 +3,14 @@ import { app } from '../../app';
 
 it('returns a 201 on successful signin', async () => {
   await request(app)
-    .post('/api/users/signup')
+    .post('/api/v1/users/signup')
     .send({
       email: 'test@test.com',
       password: 'password'
     })
     .expect(201);
   await request(app)
-    .post('/api/users/signin')
+    .post('/api/v1/users/signin')
     .send({
       email: 'test@test.com',
       password: 'password'
@@ -20,7 +20,7 @@ it('returns a 201 on successful signin', async () => {
 
 it('returns a 400 with an invalid email', async () => {
   return request(app)
-    .post('/api/users/signin')
+    .post('/api/v1/users/signin')
     .send({
       email: 'testtest.com',
       password: 'password'
@@ -30,13 +30,13 @@ it('returns a 400 with an invalid email', async () => {
 
 it('returns a 400 with missing email and password', async () => {
   await request(app)
-    .post('/api/users/signin')
+    .post('/api/v1/users/signin')
     .send({ 
       email: "test@test.com" 
     })
     .expect(400);
   return request(app)
-    .post('/api/users/signin')
+    .post('/api/v1/users/signin')
     .send({
       password: "password"
      })
@@ -45,7 +45,7 @@ it('returns a 400 with missing email and password', async () => {
 
 it('fails when a email that does not exist is supplied', async () => {
   await request(app)
-  .post('/api/users/signin')
+  .post('/api/v1/users/signin')
   .send( {
     email: 'test2@test.com',
     password: 'password'
@@ -55,14 +55,14 @@ it('fails when a email that does not exist is supplied', async () => {
 
 it('fails when an incorrect password is supplied', async () => {
   await request(app)
-    .post('/api/users/signup')
+    .post('/api/v1/users/signup')
     .send({
       email: 'testme@test.com',
       password: 'password1'
     })
     .expect(201);
   await request(app)
-  .post('/api/users/signin')
+  .post('/api/v1/users/signin')
   .send({
     email: 'testme@test.com',
     password: 'pssword'
@@ -74,14 +74,14 @@ it('fails when an incorrect password is supplied', async () => {
 
 it('sets a cookie after successful signin', async () => {
   await request(app)
-    .post('/api/users/signup')
+    .post('/api/v1/users/signup')
     .send({
       email: 'test@test.com',
       password: 'password'
     })
     .expect(201);
   const response = await request(app)
-  .post('/api/users/signin')
+  .post('/api/v1/users/signin')
   .send({
     email: 'test@test.com',
     password: 'password'

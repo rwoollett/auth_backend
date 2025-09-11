@@ -6,7 +6,7 @@ it('responds with current token for current user', async () => {
   const cookie = await global.signin();
 
   const response = await request(app)
-    .get('/api/users/currentuser')
+    .get('/api/v1/users/currentuser')
     .set('Cookie', cookie)
     .send()
     .expect(200);
@@ -14,7 +14,7 @@ it('responds with current token for current user', async () => {
   expect(response.body.currentUser.email).toEqual('test@test.com');
 
   const tokenresponse = await request(app)
-    .get('/api/users/currenttoken')
+    .get('/api/v1/users/currenttoken')
     .set('Cookie', cookie)
     .send()
     .expect(200);
@@ -26,11 +26,11 @@ it('responds with current token for current user', async () => {
 it('responds with null if not authenticated', async () => {
  
    const response = await request(app)
-    .get('/api/users/currentuser')
+    .get('/api/v1/users/currentuser')
     .send()
     .expect(200);
   const tokenresponse = await request(app)
-    .get('/api/users/currenttoken')
+    .get('/api/v1/users/currenttoken')
     .send()
     .expect(200);
 

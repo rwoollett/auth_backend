@@ -10,7 +10,7 @@ interface UserPayload {
 }
 
 router.post(
-  '/api/users/refreshtoken',
+  '/api/v1/users/refreshtoken',
   requireRefreshToken,
   async (req: Request, res: Response) => {
 
