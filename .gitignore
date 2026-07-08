@@ -7,4 +7,5 @@ api.http
 jest-env-setup.js
 set_env.sh
 set_env.ps1
+assume-db-role.ps1
 scratch.txt
