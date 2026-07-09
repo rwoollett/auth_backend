@@ -10,13 +10,6 @@
     "dev": "ts-node-dev --poll src/server.ts",
     "nopoll": "ts-node-dev src/server.ts"
   },
-  "jest": {
-    "preset": "ts-jest",
-    "testEnvironment": "node",
-    "setupFiles": [
-      "<rootDir>jest-env-setup.js"
-    ]
-  },
   "keywords": [],
   "author": "",
   "license": "ISC",
