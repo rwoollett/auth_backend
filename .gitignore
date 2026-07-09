@@ -3,6 +3,7 @@ dist
 npm-debug.log
 jsdist
 .env
+.env.aws
 api.http
 jest-env-setup.js
 set_env.sh
