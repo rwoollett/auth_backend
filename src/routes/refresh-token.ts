@@ -30,10 +30,15 @@ router.post(
         { expiresIn: process.env.JWT_ACCESS_EXPIRE! }
       );
 
-      const refreshToken = req.session?.refresh;
+      const newRefreshToken = jwt.sign(
+        userPayload,
+        process.env.JWT_REFRESH_KEY!,
+        { expiresIn: process.env.JWT_REFRESH_EXPIRE! }
+      );
+
       req.session = {
-        refresh: refreshToken,
-        jwt: userJwt
+        jwt: userJwt,
+        refresh: newRefreshToken
       };
 
       res.status(200).send();
